@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SITER ACADEMY NORWAY - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --primary:#3498db;--secondary:#2ecc71;--accent:#e74c3c;--dark:#2c3e50;--light:#ecf0f1;--text:#333;--card-bg:rgba(255,255,255,.9);--hover:rgba(52,152,219,.1)
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:var(--text);min-height:100vh;padding:20px;scroll-behavior:smooth}
+    .container{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:250px 1fr 350px;gap:20px}
+    header{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;background:var(--card-bg);padding:12px 18px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);margin-bottom:20px;position:sticky;top:10px;z-index:5}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-img{width:36px;height:36px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:700}
+    .logo-img img{width:100%;height:100%;object-fit:cover}
+    .logo-text{font-size:18px;font-weight:700;color:var(--dark)}
+    .search-bar{display:flex;align-items:center;background:var(--light);padding:8px 12px;border-radius:30px;width:300px}
+    .search-bar input{border:none;background:transparent;width:100%;padding:5px;outline:none}
+    .user-menu{display:flex;align-items:center;gap:12px}
+    .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+    .user-avatar{width:40px;height:40px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;overflow:hidden}
+    .user-avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* Sidebar */
+    .sidebar{background:var(--card-bg);border-radius:15px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.1);height:fit-content;position:sticky;top:84px}
+    .sidebar-menu{list-style:none;margin-top:12px}
+    .sidebar-menu li{padding:10px 12px;border-radius:10px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.3s}
+    .sidebar-menu li:hover,.sidebar-menu li.active{background:var(--hover)}
+    .sidebar-menu li i{width:20px;text-align:center}
+
+    /* Main */
+    .main-content{display:flex;flex-direction:column;gap:20px}
+    .section-anchor{position:relative;top:-80px} /* space under sticky header */
+
+    .create-post,.post,.widget{background:var(--card-bg);border-radius:15px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+    .post-input{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .post-input .user-avatar{width:50px;height:50px}
+    .post-input input{flex:1;padding:12px 15px;border:1px solid #ddd;border-radius:30px;outline:none}
+
+    .post-actions{display:flex;justify-content:space-around;border-top:1px solid #eee;padding-top:12px}
+    .post-action{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.3s}
+    .post-action:hover{background:var(--hover)}
+
+    .feed{display:flex;flex-direction:column;gap:20px}
+    .post-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .post-header .user-avatar{width:44px;height:44px}
+    .post-header-info h3{font-size:16px;margin-bottom:3px}
+    .post-header-info span{font-size:12px;color:#777}
+
+    .post-content p{margin-bottom:12px;line-height:1.5}
+    .post-content img{width:100%;border-radius:10px;margin-bottom:12px}
+    .post-stats{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:8px}
+    .post-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .post-button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.3s}
+    .post-button:hover{background:var(--hover)}
+
+    /* Comments */
+    .comments{margin-top:10px;border-top:1px solid #eee;padding-top:10px}
+    .comment{display:flex;gap:10px;margin-bottom:10px}
+    .comment .comment-body{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px;flex:1}
+    .comment-input{display:flex;gap:8px;margin-top:8px}
+    .comment-input input{flex:1;padding:10px 12px;border:1px solid #ddd;border-radius:20px}
+    .comment-input button{padding:10px 14px;border:none;border-radius:20px;background:var(--primary);color:#fff;cursor:pointer}
+
+    /* Right sidebar */
+    .right-sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:84px;height:fit-content}
+    .widget-title{font-size:18px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+    .clock-widget{text-align:center}
+    .time{font-size:28px;font-weight:700;margin:8px 0}
+    .date{font-size:14px;color:#777}
+
+    /* Calendar */
+    .calendar{margin-top:12px}
+    .calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+    .calendar-cell{height:30px;display:flex;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;font-size:12px}
+    .calendar-cell:hover{background:var(--hover)}
+    .calendar-cell.active{background:var(--primary);color:#fff}
+
+    /* People, messages, events */
+    .group-card {
+  position: relative;
+  padding: 15px 20px 50px 20px; /* add bottom padding for button space */
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.08);
+  font-size: 16px;
+  color: var(--text);
+}
+.course-card {
+  position: relative;
+  padding: 15px 20px 50px 20px; /* space for button */
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.08);
+  font-size: 16px;
+  color: var(--text);
+}
+
+.course-card .register-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.course-card .register-btn:hover {
+  background: var(--secondary);
+}
+
+.course-card .register-btn:disabled {
+  background: gray;
+  cursor: default;
+}
+
+.group-card .join-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.group-card .join-btn:hover {
+  background: var(--secondary);
+}
+
+.group-card .join-btn:disabled {
+  background: gray;
+  cursor: default;
+}
+
+    .person,.message{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+    .person:last-child,.message:last-child{border-bottom:none}
+    .person .user-avatar,.message .user-avatar{width:40px;height:40px}
+    .person-info,.message-info{flex:1}
+    .person-info h4,.message-info h4{font-size:14px;margin-bottom:3px}
+    .person-info p,.message-info p{font-size:12px;color:#777}
+    .message-info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+    .message-time{font-size:12px;color:#777}
+    .connect-btn{padding:6px 10px;background:var(--primary);color:#fff;border:none;border-radius:5px;cursor:pointer;transition:.3s}
+    .connect-btn:hover{background:#2980b9}
+
+    /* Demo content sections to scroll to */
+    .card{background:var(--card-bg);border-radius:15px;padding:16px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+
+    @media (max-width:1100px){
+      .container{grid-template-columns:1fr 350px}
+      .sidebar{display:none}
+    }
+    @media (max-width:768px){
+      .container{grid-template-columns:1fr}
+      .right-sidebar{display:none}
+      header{flex-direction:column;gap:12px}
+      .search-bar{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <!-- Replace logoUrl in JS with your actual file path if you have it -->
+        <div class="logo-img" title="SITER ACADEMY NORWAY">
+          <img id="siter-logo" alt="SITER Logo" />
+        </div>
+        <div class="logo-text">SITER ACADEMY NORWAY</div>
+      </div>
+
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search...">
+      </div>
+
+      <div class="user-menu">
+        <i class="fas fa-bell"></i>
+        <i class="fas fa-envelope"></i>
+        <div class="user-avatar"><img src="https://i.pravatar.cc/80?img=68" alt="You"/></div>
+      </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="user-info" id="profile">
+        <div class="user-avatar" style="width:60px;height:60px;"><img src="https://i.pravatar.cc/120?img=32" alt="John Doe"/></div>
+        <h3 style="margin-top:10px;">John Doe</h3>
+        <p style="color:#777;font-size:14px;">Student at SITER Academy</p>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="active" data-target="#feed-section"><i class="fas fa-home"></i> Feed</li>
+        <li data-target="#events-section"><i class="fas fa-calendar"></i> Events</li>
+        <li data-target="#groups-section"><i class="fas fa-users"></i> Groups</li>
+        <li data-target="#courses-section"><i class="fas fa-book"></i> Courses</li>
+        <li data-target="#videos-section"><i class="fas fa-video"></i> Videos</li>
+        <li data-target="#photos-section"><i class="fas fa-image"></i> Photos</li>
+        <li data-target="#saved-section"><i class="fas fa-save"></i> Saved</li>
+      </ul>
+
+      <div style="margin-top: 12px;">
+        <h4 style="margin-bottom:10px;">Your Groups</h4>
+        <ul class="sidebar-menu">
+          <li data-target="#group-webdev"><i class="fas fa-code"></i> Web Developers</li>
+          <li data-target="#group-design"><i class="fas fa-paint-brush"></i> Design Community</li>
+          <li data-target="#group-datasci"><i class="fas fa-database"></i> Data Science</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- Invisible anchors for smooth scroll -->
+      <div id="feed-section" class="section-anchor"></div>
+
+      <div class="create-post">
+        <div class="post-input">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/80?img=68" alt="You"/></div>
+          <input id="create-post-input" type="text" placeholder="What's new today?">
+        </div>
+
+        <div class="post-actions">
+          <div class="post-action"><i class="fas fa-image" style="color:var(--secondary);"></i><span>Photo</span></div>
+          <div class="post-action"><i class="fas fa-video" style="color:var(--accent);"></i><span>Video</span></div>
+          <div class="post-action"><i class="fas fa-calendar" style="color:var(--primary);"></i><span>Event</span></div>
+          <div class="post-action"><i class="fas fa-newspaper" style="color:#f39c12;"></i><span>Article</span></div>
+        </div>
+      </div>
+
+      <div class="feed" id="feed">
+        <!-- POST 1 -->
+        <article class="post" id="post-1" data-post-id="1">
+          <div class="post-header">
+            <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=12" alt="Emma Smith"/></div>
+            <div class="post-header-info">
+              <h3>Emma Smith</h3>
+              <span>Posted in Web Developers · 2 hrs ago</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Just completed the advanced JavaScript course! The modules on async programming were challenging but incredibly rewarding. Highly recommend to all web dev students! 🚀</p>
+          </div>
+          <div class="post-stats">
+            <div><span class="like-count">128</span> likes · <span class="comment-count">24</span> comments</div>
+            <div><span class="share-count">12</span> shares</div>
+          </div>
+          <div class="post-buttons">
+            <button class="post-button like-btn"><i class="far fa-thumbs-up"></i><span>Like</span></button>
+            <button class="post-button comment-toggle"><i class="far fa-comment"></i><span>Comment</span></button>
+            <button class="post-button share-btn" data-anchor="#post-1"><i class="fas fa-share"></i><span>Share</span></button>
+          </div>
+
+          <!-- Comments -->
+          <div class="comments">
+            <div class="comment-list"></div>
+            <div class="comment-input">
+              <input type="text" placeholder="Write a comment...">
+              <button class="publish-comment">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- POST 2 -->
+        <article class="post" id="post-2" data-post-id="2">
+          <div class="post-header">
+            <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=5" alt="SITER Academy"/></div>
+            <div class="post-header-info">
+              <h3>SITER Academy</h3>
+              <span>Posted an event · 5 hrs ago</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Join us for our annual Tech Symposium next week! This year's theme is "The Future of AI in Education".</p>
+            <img src="https://via.placeholder.com/600x300?text=Tech+Symposium+2025" alt="Tech Symposium">
+          </div>
+          <div class="post-stats">
+            <div><span class="like-count">342</span> likes · <span class="comment-count">47</span> comments</div>
+            <div><span class="share-count">89</span> shares</div>
+          </div>
+          <div class="post-buttons">
+            <button class="post-button like-btn"><i class="far fa-thumbs-up"></i><span>Like</span></button>
+            <button class="post-button comment-toggle"><i class="far fa-comment"></i><span>Comment</span></button>
+            <button class="post-button share-btn" data-anchor="#post-2"><i class="fas fa-share"></i><span>Share</span></button>
+          </div>
+
+          <div class="comments">
+            <div class="comment-list"></div>
+            <div class="comment-input">
+              <input type="text" placeholder="Write a comment...">
+              <button class="publish-comment">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- POST 3 -->
+        <article class="post" id="post-3" data-post-id="3">
+          <div class="post-header">
+            <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=20" alt="Mike Johnson"/></div>
+            <div class="post-header-info">
+              <h3>Mike Johnson</h3>
+              <span>Shared a video · 8 hrs ago</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Check out this tutorial on React Hooks that I found really helpful for beginners!</p>
+            <img src="https://via.placeholder.com/600x300?text=React+Hooks+Tutorial" alt="React Tutorial">
+          </div>
+          <div class="post-stats">
+            <div><span class="like-count">87</span> likes · <span class="comment-count">13</span> comments</div>
+            <div><span class="share-count">5</span> shares</div>
+          </div>
+          <div class="post-buttons">
+            <button class="post-button like-btn"><i class="far fa-thumbs-up"></i><span>Like</span></button>
+            <button class="post-button comment-toggle"><i class="far fa-comment"></i><span>Comment</span></button>
+            <button class="post-button share-btn" data-anchor="#post-3"><i class="fas fa-share"></i><span>Share</span></button>
+          </div>
+
+          <div class="comments">
+            <div class="comment-list"></div>
+            <div class="comment-input">
+              <input type="text" placeholder="Write a comment...">
+              <button class="publish-comment">Post</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- GROUPS (scroll target) -->
+      <div id="groups-section" class="section-anchor"></div>
+      <section class="card">
+        <h2 id="group-webdev">Web Developers</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="card group-card">
+  Frontend Best Practices
+  <button class="join-btn">Join</button>
+</div>
+
+          <div class="card group-card">
+  Async JS Challenges
+  <button class="join-btn">Join</button>
+</div>
+
+        </div>
+        <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
+        <h2 id="group-design">Design Community</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="card group-card">
+  Figma to Code Tips
+  <button class="join-btn">Join</button>
+</div>
+
+          <div class="card group-card">
+  Color Systems
+  <button class="join-btn">Join</button>
+</div>
+
+        </div>
+        <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
+        <h2 id="group-datasci">Data Science</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="card group-card">
+  Intro to Feature Stores
+  <button class="join-btn">Join</button>
+</div>
+
+          <div class="card group-card">
+  Pandas Tricks
+  <button class="join-btn">Join</button>
+</div>
+
+        </div>
+      </section>
+
+      <!-- COURSES (scroll target) -->
+      <div id="courses-section" class="section-anchor"></div>
+      <section class="card">
+        <h2>Courses</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="card course-card">
+  Advanced JavaScript
+  <button class="register-btn">Register</button>
+</div>
+<div class="card course-card">
+  React + Hooks
+  <button class="register-btn">Register</button>
+</div>
+<div class="card course-card">
+  Azure Fundamentals
+  <button class="register-btn">Register</button>
+</div>
+
+      </section>
+
+      <!-- VIDEOS -->
+      <div id="videos-section" class="section-anchor"></div>
+      <section class="card">
+        <h2>Videos</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="card">React Hooks Explained</div>
+          <div class="card">CSS Grid Crash Course</div>
+        </div>
+      </section>
+
+      <!-- PHOTOS -->
+      <div id="photos-section" class="section-anchor"></div>
+      <section class="card">
+        <h2>Photos</h2>
+        <div class="grid" style="margin-top:8px">
+          <img class="card" src="https://via.placeholder.com/400x220?text=Campus+1" alt="">
+          <img class="card" src="https://via.placeholder.com/400x220?text=Workshop" alt="">
+        </div>
+      </section>
+
+      <!-- SAVED -->
+      <div id="saved-section" class="section-anchor"></div>
+      <section class="card">
+        <h2>Saved</h2>
+        <p>Saved posts and resources will appear here.</p>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <div class="widget clock-widget" id="events-section">
+        <div class="time" id="current-time">--:--:--</div>
+        <div class="date" id="current-date">---</div>
+
+        <div class="calendar">
+          <div class="calendar-header">
+            <button id="cal-prev" class="post-button" title="Prev month"><i class="fas fa-chevron-left"></i></button>
+            <h4 id="cal-title">Month YYYY</h4>
+            <button id="cal-next" class="post-button" title="Next month"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="calendar-grid" id="cal-grid"></div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">
+          <h3>Upcoming Events</h3>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <!-- Updated to 2025 -->
+        <div class="event">
+          <div class="event-date">Sep 12, 2025 · 10:00 AM</div>
+          <div class="event-title">Web Development Workshop</div>
+          <div class="event-location">Main Campus, Room 302</div>
+        </div>
+
+        <div class="event">
+          <div class="event-date">Sep 20, 2025 · 2:00 PM</div>
+          <div class="event-title">Data Science Seminar</div>
+          <div class="event-location">Tech Building, Auditorium</div>
+        </div>
+
+        <div class="event">
+          <div class="event-date">Oct 03, 2025 · 9:00 AM</div>
+          <div class="event-title">Career Fair 2025</div>
+          <div class="event-location">Student Center</div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">
+          <h3>People You May Know</h3>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <div class="person">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=15" alt="Lisa Johnson"/></div>
+          <div class="person-info">
+            <h4>Lisa Johnson</h4>
+            <p>Web Developer at TechCorp</p>
+          </div>
+          <button class="connect-btn">Connect</button>
+        </div>
+
+        <div class="person">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=22" alt="Paul Wilson"/></div>
+          <div class="person-info">
+            <h4>Paul Wilson</h4>
+            <p>Data Scientist</p>
+          </div>
+          <button class="connect-btn">Connect</button>
+        </div>
+
+        <div class="person">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=47" alt="Sara Green"/></div>
+          <div class="person-info">
+            <h4>Sara Green</h4>
+            <p>UI/UX Designer at DesignHub</p>
+          </div>
+          <button class="connect-btn">Connect</button>
+        </div>
+
+        <div class="person">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=30" alt="David Brown"/></div>
+          <div class="person-info">
+            <h4>David Brown</h4>
+            <p>Student at SITER Academy</p>
+          </div>
+          <button class="connect-btn">Connect</button>
+        </div>
+      </div>
+        
+      <div class="widget">
+        <div class="widget-title">
+          <h3>Messages</h3>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <div class="message">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=15" alt="Lisa"/></div>
+          <div class="message-info">
+            <h4>Lisa Johnson</h4>
+            <p>Hey, are you joining the study group...</p>
+          </div>
+          <div class="message-time">12:30 PM</div>
+        </div>
+
+        <div class="message">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=22" alt="Paul"/></div>
+          <div class="message-info">
+            <h4>Paul Wilson</h4>
+            <p>Thanks for sharing that resource!</p>
+          </div>
+          <div class="message-time">Yesterday</div>
+        </div>
+
+        <div class="message">
+          <div class="user-avatar"><img src="https://i.pravatar.cc/100?img=47" alt="Sara"/></div>
+          <div class="message-info">
+            <h4>Sara Green</h4>
+            <p>Let's meet tomorrow to discuss the proj...</p>
+          </div>
+          <div class="message-time">Sep 05</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+   document.querySelectorAll('.group-card .join-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.textContent === 'Join') {
+      button.textContent = 'Joined';
+      button.style.backgroundColor = 'gray';  // Disable style visually but still clickable
+      alert('You have successfully joined this group!');
+    } else {
+      button.textContent = 'Join';
+      button.style.backgroundColor = '';  // Reset to original
+      alert('You have left this group.');
+    }
+  });
+});
+document.querySelectorAll('.register-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.textContent === 'Register') {
+      button.textContent = 'Registered';
+      button.style.backgroundColor = 'gray';
+      alert('You have successfully registered for this course!');
+    } else {
+      button.textContent = 'Register';
+      button.style.backgroundColor = '';
+      alert('Your registration has been cancelled.');
+    }
+  });
+});
+
+
+    /* =========================
+       CONFIG: LOGO HANDLING
+       ========================= */
+    // If you have the real logo file, just put its path here (e.g., 'images/siter-logo.png')
+    const logoUrl = 'https://siteracademy.no/wp-content/uploads/2023/09/cropped-siter-logo-192x192.png';
+    // Fallback to initials if the logo fails to load
+    (function setLogo(){
+      const img = document.getElementById('siter-logo');
+      img.src = logoUrl;
+      img.onerror = () => {
+        img.remove(); // remove broken <img>
+        const holder = document.querySelector('.logo-img');
+        holder.textContent = 'SA';
+      };
+    })();
+
+    /* =========================
+       CLOCK
+       ========================= */
+    function updateClock(){
+      const now = new Date();
+      document.getElementById('current-time').textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      document.getElementById('current-date').textContent = now.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    }
+    updateClock(); setInterval(updateClock,1000);
+
+    /* =========================
+       CALENDAR (Dynamic month/year, today highlighted)
+       ========================= */
+    const calTitle = document.getElementById('cal-title');
+    const calGrid  = document.getElementById('cal-grid');
+    let calRef = new Date(); // reference month to display
+
+    function buildCalendar(dateRef){
+      calGrid.innerHTML = '';
+
+      const year = dateRef.getFullYear();
+      const month = dateRef.getMonth(); // 0-11
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay  = new Date(year, month + 1, 0);
+      const startWeekday = firstDay.getDay(); // 0 Sun - 6 Sat
+      const daysInMonth = lastDay.getDate();
+
+      calTitle.textContent = dateRef.toLocaleDateString([], {month:'long', year:'numeric'});
+
+      // Weekday headers
+      const weekdays = ['S','M','T','W','T','F','S'];
+      weekdays.forEach(d=>{
+        const cell = document.createElement('div');
+        cell.className = 'calendar-cell';
+        cell.style.fontWeight = '700';
+        cell.textContent = d;
+        calGrid.appendChild(cell);
+      });
+
+      // Leading blanks
+      for(let i=0;i<startWeekday;i++){
+        const cell = document.createElement('div');
+        cell.className = 'calendar-cell';
+        calGrid.appendChild(cell);
+      }
+
+      // Days
+      const today = new Date();
+      for(let d=1; d<=daysInMonth; d++){
+        const cell = document.createElement('div');
+        cell.className = 'calendar-cell';
+        cell.textContent = d;
+
+        if (today.getFullYear()===year && today.getMonth()===month && today.getDate()===d) {
+          cell.classList.add('active');
+        }
+        calGrid.appendChild(cell);
+      }
+    }
+    buildCalendar(calRef);
+
+    document.getElementById('cal-prev').addEventListener('click', ()=>{
+      calRef = new Date(calRef.getFullYear(), calRef.getMonth()-1, 1);
+      buildCalendar(calRef);
+    });
+    document.getElementById('cal-next').addEventListener('click', ()=>{
+      calRef = new Date(calRef.getFullYear(), calRef.getMonth()+1, 1);
+      buildCalendar(calRef);
+    });
+
+    /* =========================
+       SIDEBAR -> SMOOTH SCROLL
+       ========================= */
+    document.querySelectorAll('.sidebar .sidebar-menu li[data-target]').forEach(li=>{
+      li.addEventListener('click', ()=>{
+        document.querySelectorAll('.sidebar .sidebar-menu li').forEach(x=>x.classList.remove('active'));
+        li.classList.add('active');
+        const target = document.querySelector(li.dataset.target);
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    /* =========================
+       CONNECT BUTTONS
+       ========================= */
+    document.querySelectorAll('.connect-btn').forEach(btn=>{
+      btn.addEventListener('click', function(){
+        this.textContent = this.textContent === 'Connect' ? 'Pending' : 'Connect';
+        this.style.background = this.textContent === 'Pending' ? '#7f8c8d' : 'var(--primary)';
+      });
+    });
+
+    /* =========================
+       LIKE + SHARE + COMMENT
+       ========================= */
+    function wirePost(postEl){
+      // Like
+      const likeBtn = postEl.querySelector('.like-btn');
+      const likeCountEl = postEl.querySelector('.like-count');
+      let liked = false;
+
+      likeBtn.addEventListener('click', ()=>{
+        liked = !liked;
+        likeBtn.innerHTML = liked ? '<i class="fas fa-thumbs-up"></i><span>Liked</span>' : '<i class="far fa-thumbs-up"></i><span>Like</span>';
+        likeBtn.style.color = liked ? 'var(--primary)' : '';
+        // simple visual counter
+        const base = parseInt(likeCountEl.dataset.base || likeCountEl.textContent, 10);
+        likeCountEl.dataset.base = base;
+        likeCountEl.textContent = liked ? base + 1 : base;
+      });
+
+      // Share (copy link)
+      const shareBtn = postEl.querySelector('.share-btn');
+      const shareCountEl = postEl.querySelector('.share-count');
+      shareBtn.addEventListener('click', async ()=>{
+        const anchor = shareBtn.getAttribute('data-anchor') || ('#'+postEl.id);
+        const shareUrl = window.location.origin + window.location.pathname + anchor;
+        try{
+          await navigator.clipboard.writeText(shareUrl);
+          alert('Link copied: ' + shareUrl);
+          // bump share count visually
+          const base = parseInt(shareCountEl.dataset.base || shareCountEl.textContent, 10);
+          shareCountEl.dataset.base = base;
+          shareCountEl.textContent = base + 1;
+        }catch(e){
+          // fallback
+          prompt('Copy this link:', shareUrl);
+        }
+      });
+
+      // Comments
+      const list = postEl.querySelector('.comment-list');
+      const input = postEl.querySelector('.comment-input input');
+      const btn   = postEl.querySelector('.publish-comment');
+      const cntEl = postEl.querySelector('.comment-count');
+
+      function publishOnce(text){
+        if(!text || !text.trim()) return;
+        // create DOM
+        const row = document.createElement('div');
+        row.className = 'comment';
+        row.innerHTML = `
+          <div class="user-avatar" style="width:34px;height:34px;"><img src="https://i.pravatar.cc/80?img=68" alt="You"/></div>
+          <div class="comment-body">
+            <strong>You</strong><br>${escapeHtml(text.trim())}
+          </div>`;
+        list.prepend(row);
+        // update visible count (no storage persistence needed)
+        const base = parseInt(cntEl.dataset.base || cntEl.textContent, 10);
+        cntEl.dataset.base = base;
+        cntEl.textContent = base + 1;
+      }
+
+      btn.addEventListener('click', ()=>{
+        publishOnce(input.value);
+        input.value = '';
+      });
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          publishOnce(input.value);
+          input.value = '';
+        }
+      });
+
+      // Expand comments on toggle (simple UX)
+      const toggleBtn = postEl.querySelector('.comment-toggle');
+      const commentsWrap = postEl.querySelector('.comments');
+      toggleBtn.addEventListener('click', ()=>{
+        commentsWrap.style.display = commentsWrap.style.display === 'none' ? '' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.post').forEach(wirePost);
+
+    // Helper to prevent HTML injection in comments
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    /* =========================
+       MAKE MESSAGES CLICKABLE
+       ========================= */
+    document.querySelectorAll('.message').forEach(msg=>{
+      msg.addEventListener('click', ()=> alert('Message dialog would open here'));
+    });
+
+    /* =========================
+       OPTIONAL: Auto-focus hash link (if shared)
+       ========================= */
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  </script>
+</body>
+</html>

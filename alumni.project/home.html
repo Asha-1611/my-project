@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Network</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(44, 62, 80, 0.9);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      height: 70px;
+    }
+
+    nav .logo img {
+      width: 200px;
+      border-radius: 6px;
+      background-color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #1abc9c;
+      background-color: blanchedalmond;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+                  url("https://images.unsplash.com/flagged/photo-1554473675-d0904f3cbf38?fm=jpg&q=60&w=3000") 
+                  no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .hero a {
+      background: #2caab3;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .hero a:hover {
+      background: #0ce681;
+    }
+
+    /* General Section */
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+      padding: 80px 20px;
+    }
+
+    .dashboard-menu {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-menu button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2caab3;
+      color: white;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .dashboard-menu button:hover {
+      background: #0ce681;
+    }
+
+    .dashboard-content {
+      text-align: center;
+      padding: 20px;
+      background: #ecf0f1;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer .social-icons img {
+      margin: 0 10px;
+    }
+
+    /* Profile Form */
+    .profile-form {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    .profile-form h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 12px 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      background: #1e3a8a;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #3346b0;
+    }
+
+    /* Timeline Styles */
+    #postForm {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(44, 62, 80, 0.15);
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #timelinePosts {
+      margin-top: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #timelinePosts .post {
+      background: #fff;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    #timelinePosts .post strong {
+      font-size: 18px;
+      color: #2caab3;
+    }
+    #timelinePosts .post .actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    #timelinePosts .post button {
+      background: transparent;
+      border: none;
+      color: #2caab3;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #timelinePosts .post button:hover {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="https://siteracademy.no/wp-content/uploads/2023/07/Cover-image-1500-%D1%85-500-px-02.png" alt="SITER Logo">
+    </div>
+    <ul>
+      <li><a href="#home">🏠 Home</a></li>
+      <li><a href="#about">ℹ About</a></li>
+      <li><a href="#events">📅 Events</a></li>
+      <li><a href="#internships">🏆 Internships</a></li>
+      <li><a href="#contact">📞 Contact</a></li>
+      <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Welcome to the Alumni Network</h1>
+    <p>Stay connected with your university, engage with fellow alumni, and access exclusive opportunities in events, careers, and mentorship.</p>
+    <a href="#" onclick="openDashboard()">Enter Dashboard</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>About Our Alumni Community</h2>
+    <p>Our Alumni Network bridges the gap between your university journey and your professional success. 
+    Connect with peers, attend reunions, share experiences, and support future generations of students.</p>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" class="section">
+    <h2>Upcoming Events</h2>
+    <p>🎉 Alumni Meet 2025 – Sept 15 | University Auditorium</p>
+    <p>💡 Webinar: Future of AI – Sept 20 | Online</p>
+    <p>🤝 Networking Meetup – Sept 30 | Campus Hall</p>
+  </section>
+
+  <!-- Internships -->
+  <section id="internships" class="section">
+    <h2>Internship Opportunities</h2>
+    <p>💼 Software Developer Intern — Apply by Sept 25</p>
+    <p>📊 Data Science Intern — Apply by Oct 1</p>
+    <p>🎨 UI/UX Design Intern — Apply by Oct 10</p>
+    <p>🤖 AI&DS Intern — Apply by Nov 2</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required><br><br>
+      <input type="email" placeholder="Your Email" required><br><br>
+      <textarea rows="5" placeholder="Your Message" required></textarea><br><br>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section id="dashboard" class="dashboard">
+    <h2>🎓 Alumni Dashboard</h2>
+    <div class="dashboard-menu">
+      <button onclick="showContent('profile')">👤 Profile</button>
+      <button onclick="showContent('messages')">💬 Messages</button>
+      <button onclick="showContent('timeline')">📘 Timeline</button>
+      <button onclick="showContent('network')">🌐 Network</button>
+    </div>
+    <div id="dashboardContent" class="dashboard-content">
+      <p>Welcome to your dashboard! Select an option above.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Alumni Network | Powered by SITER
+    <div class="social-icons">
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="30" alt="Instagram"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/en/0/04/Facebook_f_logo_%282021%29.svg" width="30" alt="Facebook"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="30" alt="LinkedIn"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" width="30" alt="GitHub"></a>
+    </div>
+  </footer>
+
+  <script>
+    function openDashboard() {
+      document.querySelector(".hero").style.display = "none";
+      document.querySelector("#about").style.display = "none";
+      document.querySelector("#events").style.display = "none";
+      document.querySelector("#internships").style.display = "none";
+      document.querySelector("#contact").style.display = "none";
+      document.querySelector("#dashboard").style.display = "block";
+    }
+
+    function logout() {
+      window.location.href = "index.html"; // back to homepage
+    }
+
+    function showContent(section) {
+      let content = document.getElementById("dashboardContent");
+
+      if (section === "profile") {
+        content.innerHTML = `
+          <div class="profile-form">
+            <h2>Student Profile Form</h2>
+            <form>
+              <div class="form-group">
+                <label for="photo">Upload Profile Photo</label>
+                <input type="file" id="photo" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="roll">Roll Number / Student ID</label>
+                <input type="text" id="roll" placeholder="e.g., SITER2026CS001" required>
+              </div>
+              <div class="form-group">
+                <label for="batch">Batch Year</label>
+                <input type="text" id="batch" placeholder="e.g., 2026" required>
+              </div>
+              <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" required>
+                  <option value="">Select Department</option>
+                  <option value="CSE">Computer Science</option>
+                  <option value="ECE">Electronics</option>
+                  <option value="MECH">Mechanical</option>
+                  <option value="CIVIL">Civil</option>
+                  <option value="MBA">MBA</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" required>
+                  <option value="">Select Course</option>
+                  <option value="B.Tech">B.Tech</option>
+                  <option value="M.Tech">M.Tech</option>
+                  <option value="MBA">MBA</option>
+                  <option value="MCA">MCA</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="status">Current Status</label>
+                <select id="status" required>
+                  <option value="">Select Status</option>
+                  <option value="Student">Student</option>
+                  <option value="Alumni">Alumni</option>
+                  <option value="Working Professional">Working Professional</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="company">Company / Internship</label>
+                <input type="text" id="company" placeholder="e.g., Infosys, Intern at Google">
+              </div>
+              <div class="form-group">
+                <label for="about">About Me</label>
+                <textarea id="about" rows="4" placeholder="Write a short introduction about yourself"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="skills">Skills (comma separated)</label>
+                <input type="text" id="skills" placeholder="Python, Java, Web Development">
+              </div>
+              <div class="form-group">
+                <label for="projects">Projects</label>
+                <textarea id="projects" rows="3" placeholder="List your projects here"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+              </div>
+              <div class="form-group">
+                <label for="email">Email ID</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+              </div>
+              <div class="form-group">
+                <label for="linkedin">LinkedIn</label>
+                <input type="url" id="linkedin" placeholder="Enter your LinkedIn profile link">
+              </div>
+              <button type="submit">Submit Profile</button>
+            </form>
+          </div>
+        `;
+      } 
+      else if (section === "messages") {
+        content.innerHTML = "<h3>💬 Messages</h3><p>Check and send your messages.</p>";
+      } 
+      else if (section === "timeline") {
+        content.innerHTML = `
+          <h3>📘 Timeline & Posts</h3>
+          <form id="postForm" style="margin-bottom: 20px;">
+            <input type="text" id="posterName" placeholder="Your Name" required />
+            <textarea id="postMessage" placeholder="Write something or use voice..." rows="4" required></textarea>
+            <button type="button" id="startVoice">🎤 Speak</button><br>
+            <select id="postLocation" required>
+              <option value="">🌍 Select IT Hub City
+              <option value="Bangalore">Bangalore</option> 
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>  
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Delhi">Delhi</option>
+
+        
+                </option>
+            </select>
+            <input type="file" id="postImage" accept="image/*" />
+            <button type="submit">Post</button>
+          </form>
+          <div id="timelinePosts"></div>
+        `;
+
+        // here you can insert your timeline JS logic (localStorage, rendering, speech-to-text)
+      } 
+      else if (section === "network") {
+        content.innerHTML = "<h3>🌐 Network</h3><p>Connect with your alumni network.</p>";
+      }
+    }
+  </script>
+
+</body>
+</html>

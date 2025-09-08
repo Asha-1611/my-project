@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITER Login & Signup</title>
+  
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("bg\ login\ .png") no-repeat center center fixed; /* ✅ renamed */
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:var(--text);min-height:100vh;padding:20px;scroll-behavior:smooth}
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(0, 50, 90, 0.5);
+      border: 2px solid rgb(43, 109, 139);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgb(8, 93, 93);
+    }
+
+    .box h2 {
+      color: rgb(101, 139, 176);
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    label {
+      align-self: flex-start;
+      margin: 10px 0 5px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      background: #012a44;
+      color: rgba(33, 138, 55, 0.881);
+      font-size: 14px;
+      box-shadow: inset 0 0 8px rgb(157, 157, 153);
+    }
+
+    input::placeholder {
+      color: #a5ac28e2;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: rgb(80, 195, 206);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #d8d5d1;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .switch {
+      margin-top: 12px;
+    }
+    .switch a {
+      color: rgb(93, 222, 57);
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .switch a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    footer a {
+      color: #6cf;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- LOGIN BOX -->
+    <div class="box" id="loginBox">
+      <h2>LOGIN TO YOUR ACCOUNT</h2>
+      <!-- redirect to home.html on login -->
+      <form onsubmit="event.preventDefault(); window.location.href='home.html';">
+        <label for="username">Username:</label>
+        <input id="username" type="text" placeholder="Enter Username" required>
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="Enter Email" required>
+
+        <label for="password">Password:</label>
+        <input id="password" type="password" placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+       
+      </form>
+      <p class="switch">Don’t have an account? <a href="#" onclick="toggleForms('signup')">Sign Up now</a></p>
+    </div>
+
+    <!-- SIGNUP BOX -->
+    <div class="box" id="signupBox" style="display:none;">
+      <h2>CREATE AN ACCOUNT</h2>
+      <form onsubmit="event.preventDefault(); alert('Signup successful! Now login.'); toggleForms('login');">
+        <label for="newUsername">Username:</label>
+        <input id="newUsername" type="text" placeholder="Choose Username" required>
+
+        <label for="newEmail">Email:</label>
+        <input id="newEmail" type="email" placeholder="Enter Email" required>
+
+        <label for="newPassword">Password:</label>
+        <input id="newPassword" type="password" placeholder="Create Password" required>
+
+        <label for="confirmPassword">Confirm Password:</label>
+        <input id="confirmPassword" type="password" placeholder="Confirm Password" required>
+
+        <button type="submit">Sign Up</button>
+      </form>
+      <p class="switch">Already have an account? <a href="#" onclick="toggleForms('login')">Login</a></p>
+    </div>
+
+    <footer>
+      <p><strong>Phone:</strong> +123-456-7890</p>
+      <p><strong>Website:</strong> <a href="https://siteracademy.com">www.siteracademy.com</a></p>
+      <p><strong>Email:</strong> siteracademy@gmail.com</p>
+      <p><strong>Address:</strong> 123 Anywhere St, Any City</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleForms(form) {
+      if (form === "signup") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("signupBox").style.display = "block";
+      } else {
+        document.getElementById("signupBox").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+      }
+    }
+
+    function logout() {
+      // Clear session if needed
+      // localStorage.clear();
+      window.location.href = "home.html";
+    }
+  </script>
+</body>
+</html>
